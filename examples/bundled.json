@@ -1,0 +1,57 @@
+[
+  {
+    "id": "Màn 1",
+    "rows": [
+      "RRR",
+      "BBB",
+      ".X."
+    ],
+    "trayCapacity": 7
+  },
+  {
+    "id": "Màn 2",
+    "rows": [
+      "RRRG",
+      ".###",
+      ".BGG",
+      "XBB#"
+    ],
+    "trayCapacity": 7
+  },
+  {
+    "id": "Màn 3",
+    "rows": [
+      "RBBY#",
+      "B###R",
+      "GY#GY",
+      "G###.",
+      "R...X"
+    ],
+    "trayCapacity": 7
+  },
+  {
+    "id": "Màn 4",
+    "rows": [
+      "B...Y",
+      "B...Y",
+      ".....",
+      "RR.GG",
+      "..X.."
+    ],
+    "trayCapacity": 7,
+    "rotary": {
+      "center": [
+        2,
+        1
+      ],
+      "slots": [
+        "G",
+        "B",
+        "Y",
+        ".",
+        ".",
+        "R"
+      ]
+    }
+  }
+]

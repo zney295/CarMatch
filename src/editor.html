@@ -1,0 +1,138 @@
+<div class="bar">
+  <button id="back"><i data-lucide="arrow-left"></i>Game</button>
+  <h1>Thiết kế màn</h1>
+  <div class="row files">
+    <button id="import"><i data-lucide="upload"></i>Nhập JSON</button>
+    <input type="file" accept=".json,application/json" id="file" hidden />
+    <button id="export" class="yellow"><i data-lucide="download"></i>Xuất JSON</button>
+  </div>
+</div>
+<div class="workspace">
+  <aside class="panel library">
+    <div class="row spread">
+      <h2>Bộ màn</h2>
+      <button id="new" class="blue small"><i data-lucide="plus"></i>Thêm</button>
+    </div>
+    <div id="levels"></div>
+    <div class="row">
+      <button class="square small" id="up" title="Di chuyển lên" aria-label="Di chuyển lên">
+        <i data-lucide="arrow-up"></i>
+      </button>
+      <button class="square small" id="down" title="Di chuyển xuống" aria-label="Di chuyển xuống">
+        <i data-lucide="arrow-down"></i>
+      </button>
+      <button class="square small" id="copy" title="Nhân bản" aria-label="Nhân bản">
+        <i data-lucide="copy"></i>
+      </button>
+      <button class="square small danger" id="delete" title="Xóa màn" aria-label="Xóa màn">
+        <i data-lucide="trash-2"></i>
+      </button>
+    </div>
+    <div class="book-actions">
+      <button id="playAll" class="green"><i data-lucide="play"></i>Chơi toàn bộ</button>
+      <button id="applyGame" class="yellow"><i data-lucide="flag-triangle-right"></i>Lưu và áp dụng</button>
+      <span id="bookStatus" role="status"></span>
+    </div>
+    <p id="saveStatus"></p>
+    <p>Xuất JSON để sao lưu hoặc chuyển bộ màn sang máy khác.</p>
+  </aside>
+  <section class="panel designer">
+    <div class="row spread">
+      <input id="levelName" type="text" maxlength="40" aria-label="Tên màn" />
+      <div class="row">
+        <button id="undo" class="square small" aria-label="Hoàn tác" title="Hoàn tác">
+          <i data-lucide="undo-2"></i></button
+        ><button id="redo" class="square small" title="Làm lại" aria-label="Làm lại">
+          <i data-lucide="redo-2"></i>
+        </button>
+      </div>
+    </div>
+    <div class="sizes">
+      <label>Cột <input id="cols" type="number" min="1" max="16" /></label>
+      <label>Hàng <input id="rows" type="number" min="1" max="16" /></label>
+      <label>Khay <input id="capacity" type="number" value="7" readonly /></label>
+    </div>
+    <div id="grid"></div>
+    <p>Chọn công cụ rồi kéo để vẽ. Chuột phải để xóa.</p>
+    <label class="diagnostics"><input type="checkbox" id="showMoves" /> Đánh dấu nước đi khi chơi thử</label>
+    <div class="row actions">
+      <button id="check" class="blue"><i data-lucide="scan-search"></i>Kiểm tra</button>
+      <button id="openLab" aria-controls="variantLab">Biến thể</button>
+      <button id="try" class="yellow"><i data-lucide="play"></i>Chơi thử</button>
+    </div>
+  </section>
+  <aside class="panel tools">
+    <h2>Công cụ</h2>
+    <div id="palette"></div>
+    <div id="wheelHelp" hidden></div>
+    <div id="validation" role="status"></div>
+    <div id="analysis" aria-live="polite"></div>
+    <button id="replay" hidden class="green"><i data-lucide="circle-play"></i>Tự phát lời giải</button>
+  </aside>
+</div>
+<section id="variantLab" class="panel" aria-labelledby="labTitle">
+  <div class="lab-row">
+    <h2 id="labTitle">Độ khó &amp; biến thể</h2>
+    <select id="randomMode" aria-label="Cấp xáo xe">
+      <option value="3">Tự động · Bám sát mẫu</option>
+      <option value="1">Cấp 1 · Đổi bảng màu</option>
+      <option value="2">Cấp 2 · Xáo có điều kiện</option>
+    </select>
+    <button id="jumpGrid" class="small">↑ Về lưới</button>
+  </div>
+  <p id="modeExplanation"></p>
+  <div id="settings">
+    <div class="limits" id="constraints">
+      <label>Biến thể tối đa<input id="variantCount" type="number" min="1" max="10" required /></label>
+      <label>Seed<input id="seed" type="number" min="0" max="4294967295" required /></label>
+      <fieldset>
+        <legend>Khay tối thiểu</legend>
+        <input id="minTray" type="number" aria-label="Khay từ" min="3" max="7" required /> –
+        <input id="maxTray" type="number" aria-label="Khay đến" min="3" max="7" required />
+      </fieldset>
+      <fieldset>
+        <legend>Ngẫu nhiên (%)</legend>
+        <input id="randomMin" aria-label="Ngẫu nhiên từ" type="number" min="0" max="100" required /> –
+        <input id="randomMax" aria-label="Ngẫu nhiên đến" type="number" min="0" max="100" required />
+      </fieldset>
+      <fieldset>
+        <legend>Ưu tiên ghép (%)</legend>
+        <input id="greedyMin" aria-label="Ưu tiên ghép từ" type="number" min="0" max="100" required /> –
+        <input id="greedyMax" aria-label="Ưu tiên ghép đến" type="number" min="0" max="100" required />
+      </fieldset>
+      <label>Mở đầu an toàn ≥<input id="safeMin" type="number" min="0" max="256" required /></label>
+      <label class="safety"><input id="allSafe" type="checkbox" /> Mọi nước đầu đều còn cách thắng</label>
+    </div>
+    <label class="locks"
+      >Khóa màu xe tại <input id="locked" placeholder="Ví dụ A3, D5" autocomplete="off"
+    /></label>
+  </div>
+  <div class="lab-row">
+    <button id="measure" class="blue">Đo độ khó</button>
+    <button id="generate" class="green">Generate</button>
+    <button id="cancelGen" hidden>Dừng</button>
+    <button id="resetPack" class="small">Bỏ biến thể</button>
+    <span id="labStatus" role="status"></span>
+  </div>
+  <div class="variant-scroll" id="report" hidden>
+    <table>
+      <thead>
+        <tr>
+          <th>Bố cục · Seed</th>
+          <th>Lượt ít nhất</th>
+          <th>Khay tối thiểu</th>
+          <th>Mở an toàn</th>
+          <th>Ngẫu nhiên</th>
+          <th>Ưu tiên ghép</th>
+          <th>Ghép đầu (TB)</th>
+          <th>Thử bản này</th>
+        </tr>
+      </thead>
+      <tbody id="variants"></tbody>
+    </table>
+  </div>
+  <p>
+    Bot ngẫu nhiên chọn đều trong các xe đi được. Bot ưu tiên ghép chọn màu có nhiều xe nhất trong khay, chọn
+    ngẫu nhiên khi hòa. Lượt ghép đầu là trung bình của các ván ngẫu nhiên có ghép. Khay chơi luôn có 7 ô.
+  </p>
+</section>

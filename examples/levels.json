@@ -1,0 +1,13 @@
+[
+  {
+    "id": "demo",
+    "trayCapacity": 7,
+    "rows": [
+      "R#G#B",
+      "Y#Y#Y",
+      "R#G#B",
+      "R#G#B",
+      "..X.."
+    ]
+  }
+]

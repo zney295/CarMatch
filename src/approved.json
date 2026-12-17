@@ -1,0 +1,755 @@
+[
+  {
+    "layout": "[[\"RRR\",\"BBB\",\".X.\"],null,null,7]",
+    "randomization": {
+      "mode": 1,
+      "seed": 42,
+      "count": 10,
+      "minTray": 3,
+      "maxTray": 3,
+      "randomMin": 100,
+      "randomMax": 100,
+      "greedyMin": 100,
+      "greedyMax": 100,
+      "safeMin": 3,
+      "allSafe": true,
+      "locked": []
+    },
+    "library": {
+      "source": "[1,\"[[\\\"RRR\\\",\\\"BBB\\\",\\\".X.\\\"],null,null,7]\",{\"mode\":1,\"seed\":42,\"count\":10,\"minTray\":3,\"maxTray\":3,\"randomMin\":100,\"randomMax\":100,\"greedyMin\":100,\"greedyMax\":100,\"safeMin\":3,\"allSafe\":true,\"locked\":[]}]",
+      "base": {
+        "id": "base",
+        "order": "RRRBBB",
+        "solution": [
+          4,
+          3,
+          5,
+          1,
+          0,
+          2
+        ],
+        "stats": {
+          "random": 100,
+          "greedy": 100,
+          "firstMatch": 4.2592592592592595,
+          "safe": 3,
+          "openings": 3,
+          "minTray": 3,
+          "states": 40
+        },
+        "seed": 42
+      },
+      "variants": [],
+      "attempts": 0
+    }
+  },
+  {
+    "layout": "[[\"RRRG\",\".###\",\".BGG\",\"XBB#\"],null,null,7]",
+    "randomization": {
+      "mode": 1,
+      "seed": 42,
+      "count": 10,
+      "minTray": 3,
+      "maxTray": 3,
+      "randomMin": 100,
+      "randomMax": 100,
+      "greedyMin": 100,
+      "greedyMax": 100,
+      "safeMin": 3,
+      "allSafe": true,
+      "locked": []
+    },
+    "library": {
+      "source": "[1,\"[[\\\"RRRG\\\",\\\".###\\\",\\\".BGG\\\",\\\"XBB#\\\"],null,null,7]\",{\"mode\":1,\"seed\":42,\"count\":10,\"minTray\":3,\"maxTray\":3,\"randomMin\":100,\"randomMax\":100,\"greedyMin\":100,\"greedyMax\":100,\"safeMin\":3,\"allSafe\":true,\"locked\":[]}]",
+      "base": {
+        "id": "base",
+        "order": "RRRGBGGBB",
+        "solution": [
+          13,
+          9,
+          14,
+          0,
+          1,
+          2,
+          10,
+          11,
+          3
+        ],
+        "stats": {
+          "random": 100,
+          "greedy": 100,
+          "firstMatch": 4.944508744855967,
+          "safe": 3,
+          "openings": 3,
+          "minTray": 3,
+          "states": 79
+        },
+        "seed": 42
+      },
+      "variants": [],
+      "attempts": 0
+    }
+  },
+  {
+    "layout": "[[\"RBBY#\",\"B###R\",\"GY#GY\",\"G###.\",\"R...X\"],null,null,7]",
+    "randomization": {
+      "mode": 2,
+      "seed": 42,
+      "count": 10,
+      "minTray": 5,
+      "maxTray": 5,
+      "randomMin": 83,
+      "randomMax": 94,
+      "greedyMin": 90,
+      "greedyMax": 100,
+      "safeMin": 2,
+      "allSafe": true,
+      "locked": []
+    },
+    "library": {
+      "source": "[1,\"[[\\\"RBBY#\\\",\\\"B###R\\\",\\\"GY#GY\\\",\\\"G###.\\\",\\\"R...X\\\"],null,null,7]\",{\"mode\":2,\"seed\":42,\"count\":10,\"minTray\":5,\"maxTray\":5,\"randomMin\":83,\"randomMax\":94,\"greedyMin\":90,\"greedyMax\":100,\"safeMin\":2,\"allSafe\":true,\"locked\":[]}]",
+      "base": {
+        "id": "base",
+        "order": "RBBYBRGYGYGR",
+        "solution": [
+          14,
+          13,
+          20,
+          15,
+          10,
+          9,
+          5,
+          0,
+          11,
+          1,
+          2,
+          3
+        ],
+        "stats": {
+          "random": 88.63168724279835,
+          "greedy": 100,
+          "firstMatch": 5.956181079512478,
+          "safe": 2,
+          "openings": 2,
+          "minTray": 5,
+          "states": 69
+        },
+        "seed": 42
+      },
+      "variants": [
+        {
+          "id": "v5",
+          "seed": 46,
+          "order": "BRGGGBYRYRBY",
+          "solution": [
+            14,
+            13,
+            20,
+            15,
+            10,
+            9,
+            5,
+            0,
+            11,
+            1,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 88.47736625514403,
+            "greedy": 94.44444444444444,
+            "firstMatch": 5.954360465116279,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 61
+          }
+        },
+        {
+          "id": "v6",
+          "seed": 47,
+          "order": "BBYBGGYGRRRY",
+          "solution": [
+            14,
+            13,
+            9,
+            20,
+            15,
+            10,
+            5,
+            11,
+            0,
+            1,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 92.86908436213992,
+            "greedy": 100,
+            "firstMatch": 5.156338710794156,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 68
+          }
+        },
+        {
+          "id": "v9",
+          "seed": 50,
+          "order": "GGBRBYYRBRGY",
+          "solution": [
+            14,
+            9,
+            20,
+            15,
+            10,
+            5,
+            0,
+            1,
+            13,
+            2,
+            11,
+            3
+          ],
+          "stats": {
+            "random": 88.18801440329219,
+            "greedy": 100,
+            "firstMatch": 5.945679912504557,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 70
+          }
+        },
+        {
+          "id": "v22",
+          "seed": 63,
+          "order": "BRRGBYRBGYGY",
+          "solution": [
+            14,
+            9,
+            20,
+            15,
+            10,
+            5,
+            11,
+            0,
+            13,
+            1,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 90.68930041152264,
+            "greedy": 100,
+            "firstMatch": 4.4139251276233695,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 70
+          }
+        },
+        {
+          "id": "v50",
+          "seed": 91,
+          "order": "YGBGYRBGRBRY",
+          "solution": [
+            14,
+            9,
+            13,
+            20,
+            15,
+            10,
+            5,
+            0,
+            11,
+            1,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 87.01131687242798,
+            "greedy": 100,
+            "firstMatch": 5.482264262488915,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 72
+          }
+        },
+        {
+          "id": "v56",
+          "seed": 97,
+          "order": "BGRRGYBGYBRY",
+          "solution": [
+            14,
+            9,
+            13,
+            20,
+            15,
+            10,
+            5,
+            0,
+            11,
+            1,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 86.85699588477365,
+            "greedy": 100,
+            "firstMatch": 5.078472016582766,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 70
+          }
+        },
+        {
+          "id": "v60",
+          "seed": 101,
+          "order": "GBBGGYRRRYBY",
+          "solution": [
+            14,
+            9,
+            20,
+            13,
+            15,
+            10,
+            11,
+            5,
+            0,
+            1,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 92.86908436213992,
+            "greedy": 100,
+            "firstMatch": 4.431835491241432,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 68
+          }
+        },
+        {
+          "id": "v62",
+          "seed": 103,
+          "order": "RBBYYGGRBRGY",
+          "solution": [
+            14,
+            9,
+            20,
+            15,
+            10,
+            5,
+            11,
+            0,
+            13,
+            1,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 89.28112139917695,
+            "greedy": 100,
+            "firstMatch": 5.963773856679871,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 61
+          }
+        },
+        {
+          "id": "v63",
+          "seed": 104,
+          "order": "YGRGGBBRBRYY",
+          "solution": [
+            20,
+            15,
+            10,
+            5,
+            0,
+            1,
+            2,
+            3,
+            14,
+            11,
+            9,
+            13
+          ],
+          "stats": {
+            "random": 87.01131687242798,
+            "greedy": 100,
+            "firstMatch": 6.157995861661248,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 72
+          }
+        },
+        {
+          "id": "v74",
+          "seed": 115,
+          "order": "BBRGGYBRGRYY",
+          "solution": [
+            14,
+            9,
+            20,
+            15,
+            10,
+            5,
+            0,
+            1,
+            13,
+            11,
+            2,
+            3
+          ],
+          "stats": {
+            "random": 88.18801440329219,
+            "greedy": 100,
+            "firstMatch": 5.053226394458622,
+            "safe": 2,
+            "openings": 2,
+            "minTray": 5,
+            "states": 70
+          }
+        }
+      ],
+      "attempts": 74
+    }
+  },
+  {
+    "layout": "[[\"B...Y\",\"B...Y\",\".....\",\"RR.GG\",\"..X..\"],[2,1],[\"G\",\"B\",\"Y\",\".\",\".\",\"R\"],7]",
+    "randomization": {
+      "mode": 2,
+      "seed": 42,
+      "count": 10,
+      "minTray": 3,
+      "maxTray": 3,
+      "randomMin": 62,
+      "randomMax": 73,
+      "greedyMin": 90,
+      "greedyMax": 100,
+      "safeMin": 5,
+      "allSafe": true,
+      "locked": []
+    },
+    "library": {
+      "source": "[1,\"[[\\\"B...Y\\\",\\\"B...Y\\\",\\\".....\\\",\\\"RR.GG\\\",\\\"..X..\\\"],[2,1],[\\\"G\\\",\\\"B\\\",\\\"Y\\\",\\\".\\\",\\\".\\\",\\\"R\\\"],7]\",{\"mode\":2,\"seed\":42,\"count\":10,\"minTray\":3,\"maxTray\":3,\"randomMin\":62,\"randomMax\":73,\"greedyMin\":90,\"greedyMax\":100,\"safeMin\":5,\"allSafe\":true,\"locked\":[]}]",
+      "base": {
+        "id": "base",
+        "order": "BYBYRRGGGBYR",
+        "solution": [
+          18,
+          19,
+          12,
+          12,
+          16,
+          15,
+          12,
+          9,
+          4,
+          12,
+          5,
+          0
+        ],
+        "stats": {
+          "random": 67.33681242541152,
+          "greedy": 100,
+          "firstMatch": 5.861664708743458,
+          "safe": 5,
+          "openings": 5,
+          "minTray": 3,
+          "states": 1205
+        },
+        "seed": 42
+      },
+      "variants": [
+        {
+          "id": "v15",
+          "seed": 56,
+          "order": "RRYGYBGBGBYR",
+          "solution": [
+            12,
+            15,
+            5,
+            16,
+            12,
+            19,
+            18,
+            12,
+            9,
+            12,
+            0,
+            4
+          ],
+          "stats": {
+            "random": 65.56417330375514,
+            "greedy": 100,
+            "firstMatch": 5.791460367205238,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1187
+          }
+        },
+        {
+          "id": "v20",
+          "seed": 61,
+          "order": "GYGBRYRBRGBY",
+          "solution": [
+            12,
+            19,
+            9,
+            12,
+            16,
+            4,
+            18,
+            12,
+            15,
+            12,
+            5,
+            0
+          ],
+          "stats": {
+            "random": 62.66890913194445,
+            "greedy": 100,
+            "firstMatch": 5.9007585950286225,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1209
+          }
+        },
+        {
+          "id": "v31",
+          "seed": 72,
+          "order": "GGYRYBRBRBGY",
+          "solution": [
+            16,
+            12,
+            19,
+            12,
+            15,
+            5,
+            18,
+            12,
+            9,
+            12,
+            0,
+            4
+          ],
+          "stats": {
+            "random": 62.0470490470679,
+            "greedy": 100,
+            "firstMatch": 5.895410616558994,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1183
+          }
+        },
+        {
+          "id": "v45",
+          "seed": 86,
+          "order": "YGYGRRBBYRGB",
+          "solution": [
+            16,
+            12,
+            15,
+            12,
+            18,
+            19,
+            12,
+            9,
+            4,
+            12,
+            5,
+            0
+          ],
+          "stats": {
+            "random": 66.20323060828188,
+            "greedy": 100,
+            "firstMatch": 5.76632449410817,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1205
+          }
+        },
+        {
+          "id": "v50",
+          "seed": 91,
+          "order": "GGYRRBYBRBYG",
+          "solution": [
+            16,
+            12,
+            19,
+            15,
+            9,
+            12,
+            18,
+            12,
+            5,
+            12,
+            0,
+            4
+          ],
+          "stats": {
+            "random": 62.21820463091563,
+            "greedy": 100,
+            "firstMatch": 5.937466377749338,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1173
+          }
+        },
+        {
+          "id": "v62",
+          "seed": 103,
+          "order": "YGYBRGRBBRYG",
+          "solution": [
+            18,
+            12,
+            15,
+            19,
+            9,
+            12,
+            12,
+            16,
+            4,
+            12,
+            5,
+            0
+          ],
+          "stats": {
+            "random": 62.534921856995894,
+            "greedy": 100,
+            "firstMatch": 5.917608559979385,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1209
+          }
+        },
+        {
+          "id": "v65",
+          "seed": 106,
+          "order": "YYRBRGGBGYBR",
+          "solution": [
+            12,
+            19,
+            9,
+            12,
+            15,
+            5,
+            12,
+            0,
+            4,
+            12,
+            16,
+            18
+          ],
+          "stats": {
+            "random": 64.91028012088478,
+            "greedy": 100,
+            "firstMatch": 5.745520107877269,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1204
+          }
+        },
+        {
+          "id": "v69",
+          "seed": 110,
+          "order": "RGRGYBYBGYRB",
+          "solution": [
+            18,
+            12,
+            15,
+            12,
+            16,
+            19,
+            12,
+            5,
+            0,
+            12,
+            9,
+            4
+          ],
+          "stats": {
+            "random": 66.37690344778807,
+            "greedy": 100,
+            "firstMatch": 5.769613043205477,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1205
+          }
+        },
+        {
+          "id": "v82",
+          "seed": 123,
+          "order": "GRGRYBYBYRGB",
+          "solution": [
+            18,
+            15,
+            12,
+            12,
+            16,
+            19,
+            12,
+            5,
+            0,
+            12,
+            9,
+            4
+          ],
+          "stats": {
+            "random": 67.33681242541152,
+            "greedy": 100,
+            "firstMatch": 5.861664708743458,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1205
+          }
+        },
+        {
+          "id": "v83",
+          "seed": 124,
+          "order": "GGRBYRYBRYBG",
+          "solution": [
+            12,
+            19,
+            9,
+            18,
+            12,
+            15,
+            16,
+            12,
+            5,
+            12,
+            0,
+            4
+          ],
+          "stats": {
+            "random": 65.56417330375514,
+            "greedy": 100,
+            "firstMatch": 5.791460367205238,
+            "safe": 5,
+            "openings": 5,
+            "minTray": 3,
+            "states": 1187
+          }
+        }
+      ],
+      "attempts": 83
+    }
+  }
+]

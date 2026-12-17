@@ -1,0 +1,13 @@
+[
+  {
+    "id": "Hard Mode",
+    "rows": [
+      "RGBY#",
+      "B###R",
+      "BY#GY",
+      "G###.",
+      "R...X"
+    ],
+    "trayCapacity": 7
+  }
+]

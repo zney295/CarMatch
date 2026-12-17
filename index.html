@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffdab3" />
+    <link rel="icon" href="./flag.svg" />
+    <title>Ghép Xe</title>
+  </head>
+  <body>
+    <div id="play">
+      <header>
+        <div class="brand">
+          <span class="flag"><i data-lucide="flag-triangle-right"></i></span>Ghép <b>Xe</b>
+        </div>
+        <div class="row">
+          <button id="sound" class="square" aria-label="Tắt âm thanh" title="Tắt âm thanh">
+            <i data-lucide="volume-2"></i>
+          </button>
+        </div>
+      </header>
+      <main>
+        <div id="hud">
+          <div id="counter" aria-live="polite" aria-atomic="true">
+            <i data-lucide="car-front"></i><span id="remaining">0</span>
+          </div>
+          <div class="stage">
+            <select aria-label="Chọn màn" id="stage"></select
+            ><i data-lucide="chevron-down"></i>
+          </div>
+          <button class="square" id="retry" title="Chơi lại" aria-label="Chơi lại">
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+        <div id="game" tabindex="0" role="group" aria-label="Bãi xe" aria-describedby="keys">
+          <span id="keys" hidden>Dùng phím mũi tên để chọn xe, nhấn Enter để đưa xe vào khay</span>
+          <span id="cursor" aria-hidden="true" hidden></span>
+          <div id="coach" aria-live="polite" hidden>
+            <div class="coach-bubble">
+              <span id="coachText"></span>
+            </div>
+            <div class="coach-pointer" aria-hidden="true"></div>
+          </div>
+        </div>
+      </main>
+      <div id="roundStatus" role="status">Đang mở bãi xe…</div>
+    </div>
+    <div id="editor" hidden></div>
+    <dialog id="result" aria-labelledby="resultTitle" aria-describedby="summary">
+      <div id="badge"></div>
+      <h2 id="resultTitle"></h2>
+      <p id="summary"></p>
+      <button id="next" class="green">Màn sau</button>
+      <button id="same" class="blue" hidden><i data-lucide="play"></i>Thử lại cách xếp này</button>
+      <button id="again"><i data-lucide="rotate-ccw"></i>Chơi lại</button>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
