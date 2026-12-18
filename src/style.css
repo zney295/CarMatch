@@ -215,6 +215,66 @@ header > * {
 .flag svg {
   display: none;
 }
+#play.on-title header .brand {
+  visibility: hidden;
+  pointer-events: none;
+}
+#title {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.title-card {
+  width: min(92vw, 390px);
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 32px;
+  padding: 32px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  box-shadow:
+    inset 0 3px #fff,
+    inset 0 -5px #ffc88e,
+    0 8px var(--ink),
+    0 18px 34px rgba(22, 54, 76, 0.34);
+  animation: coach-pop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.title-brand {
+  font-size: clamp(38px, 6vw, 52px);
+  margin-bottom: 4px;
+}
+.title-sub {
+  font-size: 16px;
+  line-height: 1.45;
+  color: #31516e;
+  max-width: 280px;
+}
+.title-progress {
+  font-size: 14px;
+  font-weight: 900;
+  color: #16364c;
+  background: #fff8e2;
+  border: 1.5px solid #d79c63;
+  border-radius: 999px;
+  padding: 5px 14px;
+}
+.title-btn {
+  width: 100%;
+  min-height: 54px;
+  font-size: 19px;
+  border-radius: 20px;
+}
+.title-btn.green {
+  margin-top: 6px;
+  font-size: 21px;
+  min-height: 58px;
+}
 main {
   /* Fit the full board and tray cleanly centered inside the open paddock plaza (25%..75%). */
   container-type: size;
@@ -1132,7 +1192,8 @@ input {
     transition: none;
   }
   #coach,
-  .coach-pointer {
+  .coach-pointer,
+  .title-card {
     animation: none;
   }
 }

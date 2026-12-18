@@ -33,7 +33,8 @@ Màn 1 chỉ có 6 xe 2 màu, không vật cản để người mới hiểu lu�
 
 ## Nguồn tài nguyên
 
-- Xe, vật cản, bãi đỗ, đường nối, vòng xoay và khay chờ vẽ bằng Canvas ([art.ts](src/art.ts), [boardArt.ts](src/boardArt.ts)); hai ảnh nền trường đua (ngang & dọc) tự tạo bằng Gemini (Nano Banana).
-- Âm thanh tổng hợp bằng Web Audio API ([audio.ts](src/audio.ts)); biểu tượng [Lucide](https://lucide.dev), phông chữ [Nunito](https://github.com/googlefonts/nunito) của The Nunito Project Authors qua [Fontsource](https://fontsource.org/fonts/nunito).
+- Xe, vật cản, bãi đỗ, đường nối, vòng xoay và khay chờ vẽ bằng Canvas ([art.ts](src/art.ts), [boardArt.ts](src/boardArt.ts)); hai ảnh nền trường đua 3D (ngang & dọc) tự tạo bằng Gemini (Nano Banana).
+- Hiệu ứng âm thanh tổng hợp bằng Web Audio API ([audio.ts](src/audio.ts)); nhạc nền [Happy Adventure (Loop)](https://opengameart.org/content/happy-adventure-loop) của TinyWorlds trên OpenGameArt (giấy phép **CC0 1.0 Public Domain**, không yêu cầu bản quyền).
+- Biểu tượng [Lucide](https://lucide.dev), phông chữ [Nunito](https://github.com/googlefonts/nunito) của The Nunito Project Authors qua [Fontsource](https://fontsource.org/fonts/nunito).
 
 [Nhật ký dùng AI](NHAT-KY-AI.md) · [Hướng dẫn chạy game và thiết kế màn](HUONG-DAN.md)

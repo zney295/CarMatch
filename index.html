@@ -19,7 +19,18 @@
           </button>
         </div>
       </header>
-      <main>
+      <section id="title" aria-label="Màn hình bắt đầu" hidden>
+        <div class="title-card">
+          <div class="brand title-brand">
+            <span class="flag"><i data-lucide="flag-triangle-right"></i></span>Ghép <b>Xe</b>
+          </div>
+          <p class="title-sub">Lái xe thoát khỏi bãi đỗ · Ghép 3 xe cùng màu</p>
+          <p id="titleProgress" class="title-progress" hidden></p>
+          <button id="startGame" class="green title-btn"><i data-lucide="play"></i>Bắt đầu chơi</button>
+          <button id="startFirst" class="title-btn" hidden><i data-lucide="rotate-ccw"></i>Chơi từ Màn 1</button>
+        </div>
+      </section>
+      <main id="boardArea" hidden>
         <div id="hud">
           <div id="counter" aria-live="polite" aria-atomic="true">
             <i data-lucide="car-front"></i><span id="remaining">0</span>

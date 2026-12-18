@@ -1,8 +1,45 @@
-// Short, synthesized effects. A shared noise buffer supplies the mechanical transients.
+// Short, synthesized effects plus a lightweight CC0 background music loop.
+import bgmUrl from './assets/bgm.mp3'
+
 let context: AudioContext | undefined
 let bus: GainNode | undefined
 let noise: AudioBuffer | undefined
+let bgm: HTMLAudioElement | undefined
+let bgmWanted = false
 export let muted = false
+
+function ensureBgm() {
+  if (bgm || typeof Audio === 'undefined') return bgm
+  const track = new Audio(bgmUrl)
+  track.loop = true
+  track.volume = 0.24
+  track.preload = 'auto'
+  bgm = track
+  return bgm
+}
+
+function syncBgm() {
+  if (!bgmWanted || muted || (typeof document !== 'undefined' && document.hidden)) {
+    bgm?.pause()
+    return
+  }
+  const track = ensureBgm()
+  if (track && track.paused) void track.play().catch(() => {})
+}
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', syncBgm)
+}
+
+export function startBgm() {
+  bgmWanted = true
+  syncBgm()
+}
+
+export function stopBgm() {
+  bgmWanted = false
+  bgm?.pause()
+}
 
 export function unlockAudio() {
   if (muted || !window.AudioContext) return
@@ -18,9 +55,10 @@ export function unlockAudio() {
     // Animation and input must keep working if audio is unavailable.
     context = undefined
   }
+  syncBgm()
 }
 
-// Detach the entire mix, including scheduled notes, when leaving a round or muting.
+// Detach the SFX mix, including scheduled notes, when leaving a round or muting.
 export function hush() {
   if (!bus || !context) return
   const old = bus
@@ -33,6 +71,7 @@ export function sound(on: boolean) {
   muted = !on
   if (on) unlockAudio()
   else hush()
+  syncBgm()
 }
 
 type Voice = 'sine' | 'triangle' | 'noise'

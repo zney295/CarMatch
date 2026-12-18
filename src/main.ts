@@ -34,7 +34,7 @@ import { carOrder } from './remix'
 import { launch } from './game'
 import { setupControls } from './controls'
 import { boardLayout, cellCenter, gameWidth } from './layout'
-import { fx, muted, sound, unlockAudio } from './audio'
+import { fx, muted, sound, startBgm, stopBgm, unlockAudio } from './audio'
 import { $, notice } from './ui'
 import demo from '../examples/levels.json'
 
@@ -115,6 +115,24 @@ function celebrate() {
   }
   window.setTimeout(() => layer.remove(), 1450)
 }
+const PROGRESS_KEY = 'ghep-xe.progress.v1'
+function readUnlocked(maxIndex: number) {
+  try {
+    const saved = Number(localStorage.getItem(PROGRESS_KEY))
+    if (Number.isInteger(saved) && saved >= 0) return Math.min(saved, maxIndex)
+  } catch {
+    /* Storage can be unavailable in private browsing. */
+  }
+  return 0
+}
+function saveUnlocked(levelIndex: number) {
+  try {
+    localStorage.setItem(PROGRESS_KEY, String(levelIndex))
+  } catch {
+    /* Storage can be unavailable or full. */
+  }
+}
+
 async function start() {
   const params = new URLSearchParams(location.search)
   const mode = params.get('mode')
@@ -133,7 +151,10 @@ async function start() {
   const sample = readBook(demo)
   let campaign = published.length ? published : sample
   const target = Number(params.get('level')) - 1
-  let current = campaign[target] ? target : 0
+  const hasDirectLevel = params.has('level') && !!campaign[target]
+  const skipTitle = hasDirectLevel || fixedLayout
+  let unlocked = readUnlocked(Math.max(0, campaign.length - 1))
+  let current = hasDirectLevel ? target : unlocked
   launch((scene) => {
     setupControls(scene)
     // The editor hides the Phaser container. Never fit the canvas to a zero-size parent.
@@ -179,6 +200,9 @@ async function start() {
       preview = true
       sequence = levels
       $('editor').hidden = true
+      $('title').hidden = true
+      $('boardArea').hidden = false
+      $('play').classList.remove('on-title')
       $('play').hidden = false
       // Both return buttons belong to the editor session, never to the public game.
       const back = document.createElement('button')
@@ -219,6 +243,7 @@ async function start() {
         throw Error('Bộ màn đọc lại chưa khớp với bản gửi. Hãy kiểm tra tệp trước khi phát hành.')
       revision = saved
       published = campaign = confirmed
+      unlocked = Math.min(unlocked, Math.max(0, campaign.length - 1))
       current = 0
       showGame()
       const automatic = levels.filter((l) => (l.randomization ?? defaults).mode === 3)
@@ -240,11 +265,12 @@ async function start() {
         const module = await import('./editor')
         if (!isEditorLink()) return
         editor ??= module.setupEditor(published, playDraft, revision ? applyLevels : undefined)
-        $('back').onclick = showGame
+        $('back').onclick = () => showGame()
         createIcons({ icons })
       }
       dialog.close()
       endPreview()
+      stopBgm()
       scene.stopRound()
       $('play').hidden = true
       $('editor').hidden = false
@@ -256,16 +282,67 @@ async function start() {
       if (isEditorLink()) void edit()
       else if (preview || $('play').hidden) showGame()
     })
-    function showGame() {
+    function visibleCount() {
+      if (preview || fixedLayout) return sequence.length
+      const maxAllowed = hasDirectLevel ? Math.max(unlocked, target) : unlocked
+      return Math.min(sequence.length, Math.max(1, maxAllowed + 1))
+    }
+    function refreshStageSelect(selected: number) {
+      const count = visibleCount()
+      select.replaceChildren(
+        ...sequence
+          .slice(0, count)
+          .map((l, j) => new Option(sequence === sample ? 'Màn mẫu' : l.id, String(j))),
+      )
+      select.value = String(selected)
+      select.disabled = count <= 1
+      select.nextElementSibling!.toggleAttribute('hidden', select.disabled)
+    }
+    function showTitle() {
+      cancelShuffle()
+      dialog.close()
+      endPreview()
+      scene.stopRound()
+      $('editor').hidden = true
+      $('boardArea').hidden = true
+      $('roundStatus').textContent = ''
+      $('title').hidden = false
+      $('play').classList.add('on-title')
+      $('play').hidden = false
+      const resumeIndex = Math.min(unlocked, Math.max(0, campaign.length - 1))
+      const resumed = resumeIndex > 0
+      const startBtn = $('startGame')
+      startBtn.innerHTML = resumed
+        ? '<i data-lucide="play"></i>Tiếp tục · ' + campaign[resumeIndex].id
+        : '<i data-lucide="play"></i>Bắt đầu chơi'
+      $('startFirst').hidden = !resumed
+      const progress = $('titleProgress')
+      progress.hidden = !resumed
+      if (resumed) progress.textContent = 'Đã mở ' + (resumeIndex + 1) + ' / ' + campaign.length + ' màn'
+      createIcons({ icons })
+    }
+    function showGame(startIndex = current) {
       editor?.pause()
       endPreview()
       sequence = campaign
       history.replaceState(null, '', location.pathname + location.search)
       document.title = 'Ghép Xe'
       $('editor').hidden = true
+      $('title').hidden = true
+      $('boardArea').hidden = false
+      $('play').classList.remove('on-title')
       $('play').hidden = false
       window.scrollTo(0, 0)
-      play(current)
+      startBgm()
+      play(startIndex)
+    }
+    $('startGame').onclick = () => {
+      unlockAudio()
+      showGame(Math.min(unlocked, Math.max(0, campaign.length - 1)))
+    }
+    $('startFirst').onclick = () => {
+      unlockAudio()
+      showGame(0)
     }
     $('sound').onclick = () => {
       sound(muted)
@@ -278,17 +355,14 @@ async function start() {
     function play(i: number, order?: number[]) {
       cancelShuffle()
       dialog.close()
-      index = i
-      if (!preview) current = i
-      select.replaceChildren(
-        ...sequence.map((l, j) => new Option(sequence === sample ? 'Màn mẫu' : l.id, String(j))),
-      )
-      select.value = String(i)
-      select.disabled = sequence.length === 1
-      select.nextElementSibling!.toggleAttribute('hidden', select.disabled)
-      const source = sequence[i]
+      const maxIndex = Math.max(0, visibleCount() - 1)
+      const clamped = Math.max(0, Math.min(i, maxIndex))
+      index = clamped
+      if (!preview) current = clamped
+      refreshStageSelect(clamped)
+      const source = sequence[clamped]
       // Direct layout links and editor replays always use the authored arrangement.
-      if (preview || (fixedLayout && sequence === published)) return runRound(source, i, order)
+      if (preview || (fixedLayout && sequence === published)) return runRound(source, clamped, order)
 
       const key = 'ghep-xe.round.v2.' + JSON.stringify([source.id, sourceKey(source)])
       let previous = lastOrders.get(key)
@@ -305,7 +379,7 @@ async function start() {
         } catch {
           /* Storage can be unavailable or full. */
         }
-        runRound(level, i)
+        runRound(level, clamped)
       }
       if (!previous) return begin(source)
 
@@ -434,6 +508,14 @@ async function start() {
           }
           if (phase === 'playing') return
           const won = phase === 'win'
+          if (won && !preview && !order && !fixedLayout) {
+            const nextUnlocked = Math.min(sequence.length - 1, i + 1)
+            if (nextUnlocked > unlocked) {
+              unlocked = nextUnlocked
+              saveUnlocked(unlocked)
+              refreshStageSelect(i)
+            }
+          }
           $('badge').innerHTML = won ? '<i data-lucide="trophy"></i>' : '<i data-lucide="traffic-cone"></i>'
           createIcons({ icons })
           $('resultTitle').textContent = won ? 'Đã dọn sạch bãi' : phase === 'full' ? 'Khay đã đầy' : 'Hết đường ra'
@@ -468,7 +550,8 @@ async function start() {
       } else play(+select.value)
     }
     if (isEditorLink()) void edit()
-    else showGame()
+    else if (skipTitle) showGame()
+    else showTitle()
   })
 }
 void start()
