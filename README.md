@@ -10,8 +10,8 @@ Mình chọn **Car Match** vì có chiều sâu tính toán tốt nhất trong 3
 
 ## 2. Bạn làm được gì, chưa làm được gì?
 
-- **Đã làm được:** Cơ chế chọn nhiều xe chạy đồng thời vào khay 7 ô, tự nhóm và xóa bộ 3 (xóa trước khi xét thua ở ô thứ 7), cơ chế vòng xoay 6 xe, thắng/thua/chơi lại (kèm **Thử lại cách xếp này** khi thua). Dữ liệu tách hoàn toàn vào JSON, có trình thiết kế màn (`#editor`) và [solver](src/solver.ts) tự kiểm tra khả năng giải, tính số ô khay tối thiểu và xác suất thắng của bot.
-- **Chưa làm được:** Bản này dùng xe 1×1 đi 4 hướng (chưa có xe 2 ô hoặc khóa hướng tiến/lùi như bản gốc); bước nhảy từ Màn 3 lên Màn 4 còn hơi gắt; chưa có nhiều lượt chơi thử thực tế và cần kiểm tra thêm trên điện thoại thật.
+- **Đã làm được:** Đã hoàn thiện được hết các luật của game gốc: ghép 3 chiếc xe cùng màu, chặn các xe không có đường ra, có thắng khi đã ghép được hết xe, thua khi khay đầy. Dữ liệu được lưu qua JSON, tách biệt với code. Có mục thiết kế màn và trình kiểm tra khả năng giải, số bước giải ngắn nhất, số khay tối thiểu để thắng dùng làm thang đo độ khó.
+- **Chưa làm được:** Trải nghiệm game mượt mà như game gốc, hệ thống từ thiết kế đến gameplay thật chưa được đầy đủ, khả năng đảo vị trí xe ở cùng 1 màn nhưng không quá chênh lệch cũng chưa hoạt động ổn định.
 
 ## 3. Màn 5 khó hơn màn 1 ở chỗ nào? Bạn tăng độ khó bằng cách nào?
 
@@ -23,13 +23,11 @@ Mình chọn **Car Match** vì có chiều sâu tính toán tốt nhất trong 3
 | **4** | 12×10 | 27 / 6 | Vòng xoay 6 xe & mê cung nhiều màu | 5 | 1.2% / 73.4% |
 | **5** | 11×11 | 36 / 6 | 3 lối song song, khay sát trần + canh vòng xoay | 7 | 0.05% / 9.5% |
 
-Màn 1 chỉ có 6 xe 2 màu, không vật cản để người mới hiểu luật ngay. Màn 5 tăng lên 36 xe chia 3 lối (cả 3 lối mở đầu đều giải được để đảm bảo công bằng), nhưng buộc người chơi vừa quản lý khay sát trần (7/7) vừa canh nhịp vòng xoay để ghép bộ ba đầu tiên đúng lượt thứ 7 (ví dụ lượt 6 lấy xe tím mở đường vừa kịp đưa xe đỏ thứ ba ra cửa vòng xoay vào ô thứ 7).
+Màn 1 chỉ có 6 xe 2 màu, không vật cản để người mới hiểu luật ngay, có thể thắng ngay khi không biết chơi. Màn 5 tăng số lượng xe, có thêm vật cản, phải tính toán trước các nước và có thêm cơ chế vòng xoay để tính toán các bước tiếp theo.
 
 ## 4. Nếu có thêm 1 tuần, bạn làm gì trước tiên?
 
-1. **Playtest 5 màn** với người chơi thật để làm mượt đoạn chuyển Màn 3 → Màn 4 → Màn 5.
-2. **Kiểm thử trên điện thoại thật** (vùng chạm, âm thanh và bố cục dọc trên iOS/Android).
-3. **Bổ sung chiều sâu gần bản gốc** (xe 2 ô hoặc gara ẩn) và tinh chỉnh thêm độ đồng đều khi xáo biến thể.
+Cải thiện hình ảnh của game từ hình chiếc xe, hình nền, và hoạt ảnh di chuyển của game, chăm chút nhiều chi tiết nhỏ hơn.
 
 ## Nguồn tài nguyên
 

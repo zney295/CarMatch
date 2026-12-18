@@ -281,22 +281,28 @@ main {
   --hud-height: 52px;
   --gap: 8px;
   --game-aspect: calc(600 / 716);
-  --game-width: min(100cqw, (100cqh - var(--hud-height) - var(--gap)) * var(--game-aspect), 820px);
   flex: 1;
   min-height: 0;
   width: 49%;
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
   flex-direction: column;
   gap: var(--gap);
+}
+#hud,
+#game {
+  /* Resolve cqw/cqh on children of `main` (the query container), not on `main` itself (iOS Safari fix). */
+  --game-width: min(100cqw, (100cqh - var(--hud-height) - var(--gap)) * var(--game-aspect), 820px);
 }
 #game {
   position: relative;
   flex: none;
   width: var(--game-width);
-  aspect-ratio: var(--game-aspect);
+  height: calc(var(--game-width) / var(--game-aspect));
+  max-width: 100cqw;
+  max-height: calc(100cqh - var(--hud-height) - var(--gap));
   min-height: 0;
   touch-action: none;
   user-select: none;
@@ -866,19 +872,20 @@ input {
 }
 @media (max-width: 960px), (orientation: portrait) {
   #play {
-    padding-block: max(14px, var(--inset-top)) max(18px, var(--inset-bottom));
+    padding-block: max(12px, var(--inset-top)) max(14px, var(--inset-bottom));
   }
   header {
     position: static;
     width: 100%;
     padding: 0 4% 10px;
     flex: none;
+    z-index: 2;
   }
   main {
     width: 100%;
     margin-left: 0;
     --hud-height: 48px;
-    --gap: 9px;
+    --gap: 10px;
   }
   #hud {
     width: min(96%, max(275px, var(--game-width) * 0.92));
@@ -886,19 +893,20 @@ input {
 }
 @media (orientation: portrait) {
   #play {
-    padding-bottom: max(7dvh, var(--inset-bottom));
+    padding-bottom: max(16px, var(--inset-bottom));
   }
 }
 @media (orientation: portrait) and (max-width: 600px) {
   main {
-    --gap: 12px;
+    --hud-height: 46px;
+    --gap: 10px;
   }
   #hud {
     width: 92%;
   }
   #hud .stage,
   #play #counter {
-    height: 46px;
+    height: 44px;
   }
   #hud #stage {
     padding: 0 29px 0 13px;
@@ -927,7 +935,13 @@ input {
   }
   main {
     width: 100%;
+  }
+  #hud,
+  #game {
     --game-width: min(100cqh * var(--game-aspect), 100cqw - 232px, 64cqw);
+  }
+  #game {
+    max-height: 100cqh;
   }
   #hud {
     position: absolute;
@@ -1148,13 +1162,19 @@ input {
     padding: 0 13px;
   }
   button.square:not(.small),
+  #play button.square:not(.small),
   header button {
-    height: 41px;
-    min-height: 41px;
+    height: 42px;
+    min-height: 42px;
     border-radius: 14px;
   }
-  button.square:not(.small) {
-    width: 41px;
+  button.square:not(.small),
+  #play button.square:not(.small) {
+    width: 42px;
+  }
+  #play button.square svg {
+    width: 21px;
+    height: 21px;
   }
   .stage {
     max-width: 44%;
