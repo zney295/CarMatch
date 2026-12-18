@@ -9,15 +9,20 @@ const all = id === '--all' || id === '--release'
 const file = all
   ? (prefix[0] ?? new URL('../public/data/levels.json', import.meta.url))
   : new URL('levels.json', import.meta.url)
-let levels = readLevels(JSON.parse(readFileSync(file, 'utf8')))
+let raw = JSON.parse(readFileSync(file, 'utf8'))
+let levels = readLevels(raw)
 if (id === '--release' && !levels.length) {
   console.log('Chưa có màn chính thức, kiểm tra màn mẫu.')
-  levels = readLevels(JSON.parse(readFileSync(new URL('levels.json', import.meta.url), 'utf8')))
+  raw = JSON.parse(readFileSync(new URL('levels.json', import.meta.url), 'utf8'))
+  levels = readLevels(raw)
 }
 const chosen = all ? levels : levels.filter((l) => l.id === (id ?? levels[0]?.id))
 if (!chosen.length) throw Error(all ? 'Chưa có màn chính thức trong tệp.' : 'Không tìm thấy mã màn.')
 
 for (const level of chosen) {
+  const rawEntry = Array.isArray(raw) ? raw.find((r) => r && r.id === level.id) : undefined
+  if (rawEntry?.library !== undefined && !level.library)
+    throw Error('Bộ biến thể không hợp lệ hoặc đã cũ: ' + level.id)
   if (level.library && verify(level) !== 'solved')
     throw Error('Không xác nhận được bộ biến thể của ' + level.id)
   let s = initial(level)

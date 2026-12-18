@@ -6,12 +6,12 @@
 
 ## 1. Bạn chọn game nào, và vì sao?
 
-Mình chọn **Car Match** vì có chiều sâu tính toán tốt nhất trong 3 game. Block Out chủ yếu xoay quanh việc sắp xếp tính thứ tự di chuyển, còn Maze Out có nhiều đường đan xen mục tiêu làm người chơi rối mắt. Car Match kết hợp quan sát đường ra lẫn quản lý khay 7 ô: nhiều lúc thấy sẵn xe thứ ba nhưng vẫn phải tính khay có đủ chỗ cho những xe đang chắn đường hay không.
+Mình chọn **Car Match** vì có chiều sâu tính toán tốt nhất trong 3 game. Block Out chủ yếu xoay quanh việc sắp xếp thứ tự di chuyển, còn Maze Out có nhiều đường đan xen mục tiêu làm người chơi rối mắt. Car Match kết hợp quan sát đường ra lẫn quản lý khay 7 ô: nhiều lúc thấy sẵn xe thứ ba nhưng vẫn phải tính khay có đủ chỗ cho những xe đang chắn đường hay không.
 
 ## 2. Bạn làm được gì, chưa làm được gì?
 
-- **Đã làm được:** Đã hoàn thiện được hết các luật của game gốc: ghép 3 chiếc xe cùng màu, chặn các xe không có đường ra, có thắng khi đã ghép được hết xe, thua khi khay đầy. Dữ liệu được lưu qua JSON, tách biệt với code. Có mục thiết kế màn và trình kiểm tra khả năng giải, số bước giải ngắn nhất, số khay tối thiểu để thắng dùng làm thang đo độ khó.
-- **Chưa làm được:** Trải nghiệm game mượt mà như game gốc, hệ thống từ thiết kế đến gameplay thật chưa được đầy đủ, khả năng đảo vị trí xe ở cùng 1 màn nhưng không quá chênh lệch cũng chưa hoạt động ổn định.
+- **Đã làm được:** Đã hoàn thiện được các cốt lõi chính của game gốc: ghép 3 chiếc xe cùng màu, chặn các xe không có đường ra, có thắng khi đã ghép được hết xe, thua khi khay đầy. Dữ liệu được lưu qua JSON, tách biệt với code. Có mục thiết kế màn và trình kiểm tra khả năng giải, số bước giải ngắn nhất, số khay tối thiểu để thắng dùng làm thang đo độ khó.
+- **Chưa làm được:** chưa có trải nghiệm game mượt mà như game gốc, hệ thống từ thiết kế đến gameplay thật chưa được đầy đủ, Việc xáo vị trí xe khi chơi lại đã hoạt động, nhưng với một số bố cục phức tạp, việc tạo ra nhiều biến thể vừa đa dạng vừa giữ được độ khó gần với màn gốc vẫn còn hạn chế.
 
 ## 3. Màn 5 khó hơn màn 1 ở chỗ nào? Bạn tăng độ khó bằng cách nào?
 

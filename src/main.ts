@@ -311,15 +311,13 @@ async function start() {
       $('play').hidden = false
       const resumeIndex = Math.min(unlocked, Math.max(0, campaign.length - 1))
       const resumed = resumeIndex > 0
-      const startBtn = $('startGame')
-      startBtn.innerHTML = resumed
-        ? '<i data-lucide="play"></i>Tiếp tục · ' + campaign[resumeIndex].id
-        : '<i data-lucide="play"></i>Bắt đầu chơi'
+      $('startGameLabel').textContent = resumed
+        ? 'Tiếp tục · ' + campaign[resumeIndex].id
+        : 'Bắt đầu chơi'
       $('startFirst').hidden = !resumed
       const progress = $('titleProgress')
       progress.hidden = !resumed
       if (resumed) progress.textContent = 'Đã mở ' + (resumeIndex + 1) + ' / ' + campaign.length + ' màn'
-      createIcons({ icons })
     }
     function showGame(startIndex = current) {
       editor?.pause()
