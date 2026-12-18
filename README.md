@@ -6,7 +6,7 @@
 
 ## 1. Bạn chọn game nào, và vì sao?
 
-Mình chọn **Car Match** vì có chiều sâu tính toán tốt nhất trong 3 game. Block Out chủ yếu xoay quanh việc sắp xếp thứ tự di chuyển, còn Maze Out có nhiều đường đan xen dễ làm người chơi rối mắt. Car Match kết hợp quan sát đường ra lẫn quản lý khay 7 ô: nhiều lúc thấy sẵn xe thứ ba nhưng vẫn phải tính khay có đủ chỗ cho những xe đang chắn đường hay không.
+Mình chọn **Car Match** vì có chiều sâu tính toán tốt nhất trong 3 game. Block Out chủ yếu xoay quanh việc sắp xếp tính thứ tự di chuyển, còn Maze Out có nhiều đường đan xen mục tiêu làm người chơi rối mắt. Car Match kết hợp quan sát đường ra lẫn quản lý khay 7 ô: nhiều lúc thấy sẵn xe thứ ba nhưng vẫn phải tính khay có đủ chỗ cho những xe đang chắn đường hay không.
 
 ## 2. Bạn làm được gì, chưa làm được gì?
 
@@ -31,8 +31,9 @@ Cải thiện hình ảnh của game từ hình chiếc xe, hình nền, và ho�
 
 ## Nguồn tài nguyên
 
-- Xe, vật cản, bãi đỗ, đường nối, vòng xoay và khay chờ vẽ bằng Canvas ([art.ts](src/art.ts), [boardArt.ts](src/boardArt.ts)); hai ảnh nền trường đua 3D (ngang & dọc) tự tạo bằng Gemini (Nano Banana).
-- Hiệu ứng âm thanh tổng hợp bằng Web Audio API ([audio.ts](src/audio.ts)); nhạc nền [Happy Adventure (Loop)](https://opengameart.org/content/happy-adventure-loop) của TinyWorlds trên OpenGameArt (giấy phép **CC0 1.0 Public Domain**, không yêu cầu bản quyền).
-- Biểu tượng [Lucide](https://lucide.dev), phông chữ [Nunito](https://github.com/googlefonts/nunito) của The Nunito Project Authors qua [Fontsource](https://fontsource.org/fonts/nunito).
+- **Engine & công cụ:** [Phaser 3](https://phaser.io) (MIT), [TypeScript](https://www.typescriptlang.org) (Apache-2.0), [Vite](https://vite.dev) (MIT).
+- **Đồ họa:** Xe, vật cản, bãi đỗ, đường nối, vòng xoay, khay chờ và biểu tượng cờ ([flag.svg](public/flag.svg)) tự vẽ bằng Canvas/SVG ([art.ts](src/art.ts), [boardArt.ts](src/boardArt.ts)); hai ảnh nền trường đua 3D ngang & dọc ([paddock.jpg](src/assets/paddock.jpg), [paddock-portrait.jpg](src/assets/paddock-portrait.jpg)) tự tạo bằng Gemini (Nano Banana).
+- **Âm thanh:** Hiệu ứng âm thanh (SFX) tự tổng hợp bằng Web Audio API ([audio.ts](src/audio.ts)); nhạc nền ([bgm.mp3](src/assets/bgm.mp3)) dùng bài [Happy Adventure (Loop)](https://opengameart.org/content/happy-adventure-loop) của TinyWorlds trên OpenGameArt (giấy phép **CC0 1.0 Public Domain**).
+- **Biểu tượng & phông chữ:** [Lucide](https://lucide.dev) (ISC); phông [Nunito](https://github.com/googlefonts/nunito) của The Nunito Project Authors qua [Fontsource](https://fontsource.org/fonts/nunito) (SIL OFL 1.1).
 
 [Nhật ký dùng AI](NHAT-KY-AI.md) · [Hướng dẫn chạy game và thiết kế màn](HUONG-DAN.md)
